@@ -1,0 +1,13 @@
+/* A band of Moroccan-inspired eight-pointed tiles around the chapter title. */
+.hero h1 {
+  --tile-size: clamp(14px, 2.4vw, 22px);
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.25em auto 0.55em;
+  padding: 0.16em 0.58em 0.2em;
+  border: var(--tile-size) solid transparent;
+  background: linear-gradient(#f5dfb9, #f5dfb9) padding-box,
+    url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2232%22%20height%3D%2232%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23204954%22%2F%3E%3Cg%20stroke%3D%22%23f1deb2%22%20stroke-width%3D%221.1%22%3E%3Cpath%20fill%3D%22%2329877f%22%20d%3D%22M16%201l4.4%204.4H26.6V11.6L31%2016l-4.4%204.4v6.2h-6.2L16%2031l-4.4-4.4H5.4v-6.2L1%2016l4.4-4.4V5.4h6.2Z%22%2F%3E%3Cpath%20fill%3D%22%23173f60%22%20d%3D%22M16%205l3.2%207.8L27%2016l-7.8%203.2L16%2027l-3.2-7.8L5%2016l7.8-3.2Z%22%2F%3E%3C%2Fg%3E%3Cpath%20fill%3D%22%23e1ae67%22%20d%3D%22M16%2012l4%204-4%204-4-4Z%22%2F%3E%3C%2Fsvg%3E") 0 0 / var(--tile-size) var(--tile-size) round border-box;
+  box-shadow: inset 0 0 0 1px #996f40, 0 0 0 1px #996f40;
+}
