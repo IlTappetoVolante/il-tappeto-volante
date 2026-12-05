@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+  <title>Cornice a filigrana ispirata al nazar di Istanbul</title>
+  <defs>
+    <g id="band">
+      <path d="M24 7H72M24 17H72" stroke="#a66c20" fill="none"/>
+      <path d="M24 12Q30 2 38 9C43 14 38 17 35 14C33 11 37 10 38 12M72 12Q66 2 58 9C53 14 58 17 61 14C63 11 59 10 58 12" fill="none" stroke="#c38b37" stroke-width="1.8"/>
+      <path d="M39 12Q48 0 57 12Q48 24 39 12Z" fill="#12396b" stroke="#d3a454" stroke-width="1.3"/>
+      <path d="M45 12l3-4 3 4-3 4Z" fill="#66b6d6"/>
+    </g>
+    <g id="corner">
+      <circle cx="12" cy="12" r="10" fill="#143a80" stroke="#bc862e" stroke-width="2"/>
+      <circle cx="12" cy="12" r="6.1" fill="#fff7df"/>
+      <circle cx="12" cy="12" r="4.3" fill="#56b5d9"/>
+      <circle cx="12" cy="12" r="2.1" fill="#10233e"/>
+    </g>
+  </defs>
+  <use href="#band"/><use href="#band" transform="rotate(90 48 48)"/>
+  <use href="#band" transform="rotate(180 48 48)"/><use href="#band" transform="rotate(270 48 48)"/>
+  <use href="#corner"/><use href="#corner" x="72"/><use href="#corner" y="72"/><use href="#corner" x="72" y="72"/>
+</svg>
