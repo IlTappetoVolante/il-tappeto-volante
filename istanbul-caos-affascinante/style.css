@@ -23,3 +23,8 @@ details#storia .photo-frame::after{background-image:url('../img/sigillo_bronzo.p
   border: clamp(17px, 3vw, 26px) solid transparent;
   border-image: url("cornice-nazar.svg") 24 / 1 / 0 round;
 }
+
+/* Compensate for the transparent margins so the nazar matches the visible width of the Tangier hamsa. */
+.nazar-side img {
+  transform: scale(1.0726);
+}
