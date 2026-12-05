@@ -28,3 +28,10 @@ details#storia .photo-frame::after{background-image:url('../img/sigillo_bronzo.p
 .nazar-side img {
   transform: scale(1.0726);
 }
+
+/* Match the diary gateway label to the city name on the two Strait diaries.
+   The Istanbul label also has an inline font shorthand. */
+.paper:has(.nazar-side, .fatima-side) .hero > p:first-child:has(+ .city) {
+  font-family: Merriweather, Georgia, serif !important;
+  font-size: 1.4rem !important;
+}
