@@ -12,3 +12,14 @@
 
 /* Approfondimento su Costantinopoli: sigillo bronzo su tutte le immagini della sezione, senza alterare i crediti originali. */
 details#storia .photo-frame::after{background-image:url('../img/sigillo_bronzo.png')!important}
+
+/* Istanbul title, framed with the gold scrolls and blue glass of its nazar. */
+.paper:has(.nazar-side) .hero h1 {
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0.18em auto 0.32em;
+  padding: 0.1em clamp(6px, 2vw, 22px) 0.16em;
+  border: clamp(17px, 3vw, 26px) solid transparent;
+  border-image: url("cornice-nazar.svg") 24 / 1 / 0 round;
+}
