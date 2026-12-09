@@ -147,6 +147,26 @@ window.ITVLandingCatalog={
       }
     },
     {
+      "id": "mare",
+      "group": "sogni",
+      "title": {
+        "it": "Sognare il mare"
+      },
+      "urls": {
+        "it": "viaggi-da-sogno/mare/"
+      }
+    },
+    {
+      "id": "volare",
+      "group": "sogni",
+      "title": {
+        "it": "Sognare di volare"
+      },
+      "urls": {
+        "it": "viaggi-da-sogno/volare/"
+      }
+    },
+    {
       "id": "marocco",
       "group": "culture",
       "title": {
