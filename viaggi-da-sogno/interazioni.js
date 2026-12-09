@@ -30,19 +30,21 @@
  // Controlli di lettura unificati. Se parte la voce, la musica si mette in pausa.
  const testo=document.querySelector('.contenuto');
  if(!testo||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
+ const musica=()=>[...document.querySelectorAll('audio')];
+ const haMusica=musica().length>0;
  const lettore=document.createElement('section');
  lettore.className='lettura-onirica';
  lettore.setAttribute('aria-label','Lettura vocale della tavola');
- lettore.innerHTML='<h2>🔊 Ascolta il racconto del sogno</h2><div class="comandi-voce"><button type="button" data-voce="start">▶ Ascolta</button><button type="button" data-voce="pausa" disabled>⏸ Pausa</button><button type="button" data-voce="stop" disabled>■ Ferma</button></div><p class="nota-voce" aria-live="polite">La lettura usa la voce italiana disponibile nel browser. Durante la lettura la musica si interrompe.</p>';
+ lettore.innerHTML='<h2>🔊 Ascolta il racconto del sogno</h2><div class="comandi-voce"><button type="button" data-voce="start">▶ Ascolta</button><button type="button" data-voce="pausa" disabled>⏸ Pausa</button><button type="button" data-voce="stop" disabled>■ Ferma</button></div><p class="nota-voce" aria-live="polite">La lettura usa la voce italiana disponibile nel browser.</p>';
  testo.parentNode.insertBefore(lettore,testo);
  const start=lettore.querySelector('[data-voce="start"]');
  const pausa=lettore.querySelector('[data-voce="pausa"]');
  const stop=lettore.querySelector('[data-voce="stop"]');
  const messaggio=lettore.querySelector('.nota-voce');
+ if(haMusica)messaggio.textContent+=' Durante la lettura la musica si interrompe.';
  const sintesi=window.speechSynthesis;
  const segmenti=[...testo.querySelectorAll('h2,h3,p')].map(x=>x.textContent.trim()).filter(Boolean);
  let indice=0,letturaAttiva=false,terminata=false;
- const musica=()=>[...document.querySelectorAll('audio')];
  function interrompiMusica(){musica().forEach(a=>{if(!a.paused)a.pause()})}
  function aggiorna(pausaAttiva=false){
    start.disabled=letturaAttiva&&!pausaAttiva;
@@ -52,7 +54,7 @@
  }
  function termina(){
    letturaAttiva=false;terminata=true;indice=0;aggiorna();
-   messaggio.textContent='Lettura terminata. La musica resta in pausa; puoi riavviarla dal lettore.';
+   messaggio.textContent=haMusica?'Lettura terminata. La musica resta in pausa; puoi riavviarla dal lettore.':'Lettura terminata.';
  }
  function prosegui(){
    if(!letturaAttiva)return;
@@ -66,7 +68,7 @@
  start.addEventListener('click',()=>{
    sintesi.cancel();interrompiMusica();
    indice=0;terminata=false;letturaAttiva=true;aggiorna();
-   messaggio.textContent='Lettura in corso: la musica è stata messa in pausa.';
+   messaggio.textContent=haMusica?'Lettura in corso: la musica è stata messa in pausa.':'Lettura in corso.';
    prosegui();
  });
  pausa.addEventListener('click',()=>{
